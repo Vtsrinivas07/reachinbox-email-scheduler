@@ -1,0 +1,200 @@
+{
+  "info": {
+    "name": "ReachInbox Email Scheduler API",
+    "description": "API collection for testing email scheduling endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Google OAuth Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"<google-oauth-token>\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/auth/google",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "auth", "google"]
+            },
+            "description": "Authenticate with Google OAuth token"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/api/auth/me",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "auth", "me"]
+            },
+            "description": "Get current authenticated user info"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Emails",
+      "item": [
+        {
+          "name": "Schedule Emails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "subject",
+                  "value": "Test Email Subject",
+                  "type": "text"
+                },
+                {
+                  "key": "body",
+                  "value": "<h1>Hello!</h1><p>This is a test email.</p>",
+                  "type": "text"
+                },
+                {
+                  "key": "startTime",
+                  "value": "2024-01-30T15:00:00Z",
+                  "type": "text"
+                },
+                {
+                  "key": "delayBetweenEmails",
+                  "value": "5",
+                  "type": "text"
+                },
+                {
+                  "key": "hourlyLimit",
+                  "value": "200",
+                  "type": "text"
+                },
+                {
+                  "key": "recipients",
+                  "type": "file",
+                  "src": "/path/to/recipients.csv"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/emails/schedule",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "emails", "schedule"]
+            },
+            "description": "Schedule emails to be sent"
+          }
+        },
+        {
+          "name": "Get Scheduled Emails",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/api/emails/scheduled",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "emails", "scheduled"]
+            },
+            "description": "Get all scheduled emails for the authenticated user"
+          }
+        },
+        {
+          "name": "Get Sent Emails",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/api/emails/sent",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "emails", "sent"]
+            },
+            "description": "Get all sent emails for the authenticated user"
+          }
+        },
+        {
+          "name": "Get Email Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/api/emails/stats",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "emails", "stats"]
+            },
+            "description": "Get email statistics for the user"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["health"]
+        },
+        "description": "Check if the API is running"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "jwt_token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
