@@ -34,6 +34,8 @@ const initializeTransporter = async () => {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,
       },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
     });
   }
 };
@@ -91,6 +93,8 @@ export const verifyEmailConnection = async (): Promise<boolean> => {
     return true;
   } catch (error) {
     console.error('❌ SMTP connection failed:', error);
+    // Don't fail startup if SMTP is down
+    console.log('⚠️  Continuing without SMTP verification...');
     return false;
   }
 };
