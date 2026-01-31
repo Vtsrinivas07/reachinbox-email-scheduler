@@ -218,7 +218,7 @@ router.get('/scheduled', authenticateToken, async (req: AuthRequest, res) => {
     );
 
     res.json({
-      emails: result.rows.map((row) => ({
+      emails: result.rows.map((row: any) => ({
         id: row.id,
         sender_email: row.sender_email,
         recipient_email: row.recipient_email,
@@ -296,7 +296,7 @@ router.get('/sent', authenticateToken, async (req: AuthRequest, res) => {
     );
 
     res.json({
-      emails: result.rows.map((row) => ({
+      emails: result.rows.map((row: any) => ({
         id: row.id,
         sender_email: row.sender_email,
         recipient_email: row.recipient_email,
@@ -372,7 +372,7 @@ router.get('/starred', authenticateToken, async (req: AuthRequest, res) => {
     );
 
     res.json({
-      emails: result.rows.map((row) => ({
+      emails: result.rows.map((row: any) => ({
         id: row.id,
         sender_email: row.sender_email,
         recipient_email: row.recipient_email,
@@ -448,7 +448,7 @@ router.get('/archived', authenticateToken, async (req: AuthRequest, res) => {
     );
 
     res.json({
-      emails: result.rows.map((row) => ({
+      emails: result.rows.map((row: any) => ({
         id: row.id,
         sender_email: row.sender_email,
         recipient_email: row.recipient_email,
